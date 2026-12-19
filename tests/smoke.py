@@ -13,6 +13,9 @@ with sync_playwright() as p:
     page.goto(site.as_uri())
     page.locator('h1').wait_for()
     assert page.title().startswith('SheilaOS')
+    assert page.locator('#overview a[href="Sheila_Hernandez_Resume.pdf"][download]').is_visible()
+    assert page.locator('#overview .hero-socials a[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').is_visible()
+    assert page.locator('#overview .hero-socials a[href="https://github.com/Shernandez520"]').is_visible()
     assert page.locator('body').evaluate('(e) => e.scrollWidth <= window.innerWidth+1'), f'horizontal overflow at {width}'
     assert all(page.locator('img').evaluate_all('(imgs) => imgs.map(i => i.complete && i.naturalWidth > 0)'))
     assert page.locator('.project-card:visible').count()==6
