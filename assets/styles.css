@@ -10,3 +10,6 @@ main{margin-left:var(--side);max-width:1600px;padding:26px clamp(20px,3.7vw,60px
 
 /* Keep professional profile links within immediate reach of the primary homepage actions. */
 .hero-socials{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.hero-socials a{display:inline-flex;align-items:center;gap:5px;min-height:34px;color:var(--lilac);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.hero-socials a:hover{color:var(--mint)}.hero-socials a span{font-size:12px}
+
+/* Make the portfolio owner prominent without changing the hero tagline. */
+.hero-name{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--lilac);margin-bottom:12px;overflow-wrap:anywhere}
