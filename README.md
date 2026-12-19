@@ -17,12 +17,12 @@ Open http://localhost:8000. The site also works by opening index.html from a dow
 - `index.html` — semantic sections, career history, project case studies, links
 - `assets/styles.css` — responsive Aurora design system, focus styles and reduced motion
 - `assets/app.js` — case-study filters and current-section navigation; content is accessible without JavaScript
-- Résumé section links to LinkedIn pending approval of a replacement public PDF. The outdated PDF and Word copies are removed from this development branch only.
+- `Sheila_Hernandez_Resume.pdf` — explicitly approved public-facing résumé, available for download.
 - `sheila.jpg` — existing portrait, with embedded metadata stripped
 
 ## Editorial safeguards
 
-Project descriptions distinguish repository-documented functionality from outcomes. Nearly 800 hours is an estimated annual opportunity, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and planned public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots.
+Project descriptions distinguish repository-documented functionality from outcomes. Nearly 800 hours is an estimated annual opportunity, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots.
 
 ## Review and release
 

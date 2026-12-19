@@ -28,12 +28,12 @@ with sync_playwright() as p:
     assert page.evaluate('location.hash')=='#releases'
     page.locator('a[href="#resume"]').first.click()
     assert page.evaluate('location.hash')=='#resume'
-    assert page.locator('#resume a[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').count()==1
-    assert page.locator('a[href="Sheila_Hernandez_Resume.pdf"]').count()==0
+    assert page.locator('#resume a[href="Sheila_Hernandez_Resume.pdf"][download]').count()==1
+    assert (site.parent/'Sheila_Hernandez_Resume.pdf').is_file()
     assert not errors,errors
     page.goto(site.as_uri())
     page.screenshot(path=str(Path(tempfile.gettempdir()) / f'sheilaos-{width}.png'), full_page=False)
-    print(f'PASS {width}x{height}: no overflow, images, filters, case studies, anchors, profile link, no JavaScript errors')
+    print(f'PASS {width}x{height}: no overflow, images, filters, case studies, anchors, résumé download, no JavaScript errors')
     page.close()
   page=browser.new_page(java_script_enabled=False)
   page.goto(site.as_uri());assert page.locator('.project-card:visible').count()==6
