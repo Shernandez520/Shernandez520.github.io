@@ -19,5 +19,6 @@ assert not doc.xpath('//img[not(@alt)]')
 assert len(doc.xpath('//article[contains(@class,"project-card")]'))==6
 assert len(doc.xpath('//details'))==6
 assert 'Associate of Arts' not in (root/'index.html').read_text()
-assert not doc.xpath('//a[@href="Sheila_Hernandez_Resume.pdf"]')
-print('PASS HTML structure, IDs, fragment links, local assets, case studies, image alt and absence of outdated PDF link')
+assert len(doc.xpath('//section[@id="resume"]//a[@href="Sheila_Hernandez_Resume.pdf" and @download]'))==1
+assert (root/'Sheila_Hernandez_Resume.pdf').read_bytes().startswith(b'%PDF-')
+print('PASS HTML structure, IDs, fragment links, local assets, case studies, image alt and approved PDF download')
