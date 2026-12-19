@@ -1,0 +1,43 @@
+from pathlib import Path
+import os
+import tempfile
+from playwright.sync_api import sync_playwright
+site = Path(__file__).resolve().parents[1] / 'index.html'
+with sync_playwright() as p:
+  options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
+  browser = p.chromium.launch(**options)
+  for width,height in [(1440,1000),(1024,768),(390,844),(320,800)]:
+    page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+    errors=[]
+    page.on('pageerror',lambda error: errors.append(str(error)))
+    page.goto(site.as_uri())
+    page.locator('h1').wait_for()
+    assert page.title().startswith('SheilaOS')
+    assert page.locator('body').evaluate('(e) => e.scrollWidth <= window.innerWidth+1'), f'horizontal overflow at {width}'
+    assert all(page.locator('img').evaluate_all('(imgs) => imgs.map(i => i.complete && i.naturalWidth > 0)'))
+    assert page.locator('.project-card:visible').count()==6
+    page.locator('[data-filter="product"]').click()
+    assert page.locator('.project-card:visible').count()==1
+    page.locator('[data-filter="systems"]').click()
+    assert page.locator('.project-card:visible').count()==2
+    page.locator('[data-filter="all"]').click()
+    page.locator('summary').first.click()
+    assert page.locator('details[open]').count()==1
+    page.locator('summary').first.click()
+    page.locator('a[href="#releases"]').first.click()
+    assert page.evaluate('location.hash')=='#releases'
+    page.locator('a[href="#resume"]').first.click()
+    assert page.evaluate('location.hash')=='#resume'
+    assert page.locator('#resume a[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').count()==1
+    assert page.locator('a[href="Sheila_Hernandez_Resume.pdf"]').count()==0
+    assert not errors,errors
+    page.goto(site.as_uri())
+    page.screenshot(path=str(Path(tempfile.gettempdir()) / f'sheilaos-{width}.png'), full_page=False)
+    print(f'PASS {width}x{height}: no overflow, images, filters, case studies, anchors, profile link, no JavaScript errors')
+    page.close()
+  page=browser.new_page(java_script_enabled=False)
+  page.goto(site.as_uri());assert page.locator('.project-card:visible').count()==6
+  assert page.locator('.filters').is_hidden()
+  page.locator('summary').first.click();assert page.locator('details[open]').count()==1
+  print('PASS no-JavaScript fallback')
+  browser.close()
