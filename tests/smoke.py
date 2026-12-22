@@ -14,7 +14,7 @@ with sync_playwright() as p:
     page.locator('h1').wait_for()
     assert page.title().startswith('SheilaOS')
     assert page.locator('#overview a[href="Sheila_Hernandez_Resume.pdf"][download]').is_visible()
-    assert page.locator('#overview .hero-socials a[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').is_visible()
+    assert page.locator('#overview .hero-socials a.contact-button[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').is_visible()
     assert page.locator('#overview .hero-socials a[href="https://github.com/Shernandez520"]').is_visible()
     assert page.locator('body').evaluate('(e) => e.scrollWidth <= window.innerWidth+1'), f'horizontal overflow at {width}'
     assert all(page.locator('img').evaluate_all('(imgs) => imgs.map(i => i.complete && i.naturalWidth > 0)'))
@@ -34,6 +34,16 @@ with sync_playwright() as p:
     assert page.locator('#resume a[href="Sheila_Hernandez_Resume.pdf"][download]').count()==1
     assert (site.parent/'Sheila_Hernandez_Resume.pdf').is_file()
     assert not errors,errors
+    page.goto(site.as_uri()+'#artcheck')
+    page.wait_for_function('document.querySelector("#artcheck details").open')
+    assert page.locator('#artcheck').is_visible()
+    page.wait_for_function('document.querySelector("#artcheck").getBoundingClientRect().top >= (window.innerWidth <= 850 ? 110 : 0) - 1')
+    page.locator('[data-filter="automation"]').click()
+    page.evaluate('location.hash = "#four51"')
+    page.wait_for_function('document.querySelector("#four51 details").open')
+    assert page.locator('#four51').is_visible()
+    assert page.locator('[data-filter="all"]').get_attribute('aria-pressed')=='true'
+    assert not errors,errors
     page.goto(site.as_uri())
     page.screenshot(path=str(Path(tempfile.gettempdir()) / f'sheilaos-{width}.png'), full_page=False)
     print(f'PASS {width}x{height}: no overflow, images, filters, case studies, anchors, résumé download, no JavaScript errors')
@@ -42,5 +52,8 @@ with sync_playwright() as p:
   page.goto(site.as_uri());assert page.locator('.project-card:visible').count()==6
   assert page.locator('.filters').is_hidden()
   page.locator('summary').first.click();assert page.locator('details[open]').count()==1
-  print('PASS no-JavaScript fallback')
+  page.goto(site.as_uri()+'#finalizer')
+  assert page.locator('#finalizer').is_visible()
+  page.locator('#finalizer summary').click();assert page.locator('#finalizer details').evaluate('(e) => e.open')
+  print('PASS no-JavaScript fallback and direct anchor')
   browser.close()

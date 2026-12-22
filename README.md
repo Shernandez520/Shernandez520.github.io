@@ -16,13 +16,17 @@ Open http://localhost:8000. The site also works by opening index.html from a dow
 
 - `index.html` — semantic sections, career history, project case studies, links
 - `assets/styles.css` — responsive Aurora design system, focus styles and reduced motion
-- `assets/app.js` — case-study filters and current-section navigation; content is accessible without JavaScript
+- `assets/app.js` — case-study filters, deep-link expansion and current-section navigation; content is accessible without JavaScript
 - `Sheila_Hernandez_Resume.pdf` — explicitly approved public-facing résumé, available for download.
 - `sheila.jpg` — existing portrait, with embedded metadata stripped
 
 ## Editorial safeguards
 
-Project descriptions distinguish repository-documented functionality from outcomes. Nearly 800 hours is an estimated annual opportunity, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots.
+Project descriptions distinguish repository-documented functionality, firsthand workplace outcomes, and estimates. Nearly 800 hours is an estimated annual time-saving potential across three internal tools, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots. Recruiter contact uses LinkedIn rather than a public email address.
+
+## Direct project links
+
+Use `#artcheck`, `#finalizer`, `#image-sorting`, `#color-swap`, `#four51`, `#quest-fresenius`, or `#playbook` for focused recruiter outreach. Project links automatically reveal and expand the corresponding case study when JavaScript is available; without JavaScript, each anchor and native details control still works.
 
 ## Review and release
 

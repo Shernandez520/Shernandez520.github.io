@@ -13,3 +13,15 @@ main{margin-left:var(--side);max-width:1600px;padding:26px clamp(20px,3.7vw,60px
 
 /* Make the portfolio owner prominent without changing the hero tagline. */
 .hero-name{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--lilac);margin-bottom:12px;overflow-wrap:anywhere}
+
+/* Confidence Patch: outcome emphasis, direct case-study links and recruiter contact. */
+.metric-impact{background:linear-gradient(145deg,#332b49,#25243a);border-color:#a17daa;box-shadow:0 8px 26px #14132155}
+.metric.metric-impact strong{color:var(--rose);font-size:clamp(29px,3.3vw,46px);white-space:nowrap}
+.metric-impact span{color:var(--white);font-weight:600}
+.hero-socials a.contact-button{border:1px solid #797c9f;border-radius:10px;padding:6px 12px;background:#191d3299;color:var(--white);min-height:38px;text-decoration:none}
+.hero-socials a.contact-button:hover{background:#333954;color:var(--mint)}
+.project-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.project-heading h3{min-width:0;overflow-wrap:anywhere}
+.project-permalink{display:grid;place-items:center;flex:none;min-width:32px;min-height:32px;border:1px solid transparent;border-radius:8px;color:var(--lilac);font-size:18px;font-weight:650;line-height:1}
+.project-permalink:hover,.project-card:target .project-permalink{border-color:var(--line);background:var(--panel-2);color:var(--mint)}
+.project-card:target{border-color:var(--lilac)}

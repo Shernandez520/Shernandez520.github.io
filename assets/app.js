@@ -2,20 +2,30 @@
 const filters = document.querySelector('.filters');
 const cards = [...document.querySelectorAll('.project-card')];
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
+function applyFilter(filter) {
+  let count = 0;
+  for (const card of cards) {
+    card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+    if (!card.hidden) count++;
+  }
+  for (const item of filterButtons) item.setAttribute('aria-pressed', String(item.dataset.filter === filter));
+  document.getElementById('filter-status').textContent = count + (count === 1 ? ' project shown' : ' projects shown');
+}
 if (filters) {
   filters.hidden = false;
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-filter]');
-    if (!button) return;
-    const filter = button.dataset.filter;
-    let count = 0;
-    for (const card of cards) {
-      card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
-      if (!card.hidden) count++;
-    }
-    for (const item of filterButtons) item.setAttribute('aria-pressed', String(item === button));
-    document.getElementById('filter-status').textContent = count + (count === 1 ? ' project shown' : ' projects shown');
+    if (button) applyFilter(button.dataset.filter);
   });
+}
+function revealProject() {
+  const card = cards.find(item => '#' + item.id === window.location.hash);
+  if (!card) return;
+  // Recruiter links must work even when a previous filter would hide the project.
+  if (card.hidden) applyFilter('all');
+  const details = card.querySelector('details');
+  if (details) details.open = true;
+  window.requestAnimationFrame(() => card.scrollIntoView({block: 'start'}));
 }
 const links = [...document.querySelectorAll('.nav-link')];
 const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
@@ -41,5 +51,6 @@ window.addEventListener('scroll', () => {
   if (!scheduled) { scheduled = true; window.requestAnimationFrame(updateSection); }
 }, {passive: true});
 window.addEventListener('resize', updateSection);
-window.addEventListener('hashchange', updateSection);
+window.addEventListener('hashchange', () => { revealProject(); updateSection(); });
+revealProject();
 updateSection();
