@@ -11,7 +11,7 @@ for node in doc.xpath('//*[@href or @src]'):
     value=node.get(attr)
     if not value: continue
     if value.startswith('#'): assert value[1:] in ids, value
-    elif not urlsplit(value).scheme: assert (root/value).is_file(),value
+    elif not urlsplit(value).scheme: assert (root/urlsplit(value).path).is_file(),value
 for value in doc.xpath('//@aria-labelledby'):
   for ref in value.split(): assert ref in ids,ref
 assert len(doc.xpath('//h1'))==1
