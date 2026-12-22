@@ -8,9 +8,6 @@ main{margin-left:var(--side);max-width:1600px;padding:26px clamp(20px,3.7vw,60px
 @media (max-width:590px){main{padding:15px 14px 0}.topbar{margin-bottom:14px}.hero{padding:24px;gap:19px;flex-direction:column-reverse;align-items:flex-start;border-radius:20px}.hero-portrait{display:flex;width:auto;align-items:center;gap:13px;text-align:left}.portrait-halo{width:74px;padding:4px;border-radius:50%}.portrait-halo img{border-radius:50%;aspect-ratio:1/1}.hero-portrait>span{padding:0;font-size:12px}.hero h1{font-size:clamp(32px,8vw,47px);letter-spacing:-.05em}.hero-description{font-size:16px}.hero-specialty{font-size:12px}.actions{margin-top:20px;gap:8px}.button{font-size:13px;padding:10px 12px}.capability-grid{grid-template-columns:1fr;gap:10px;margin-top:12px}.capability{display:grid;grid-template-columns:38px 1fr;gap:4px 10px;padding:15px}.capability .mini-icon{grid-row:span 2}.capability h2{margin:0;align-self:center}.capability p{grid-column:2}.evidence-grid{grid-template-columns:1fr;gap:8px;margin-top:12px}.metric{padding:13px 16px}.metric strong{min-width:92px}.section-heading{display:grid;gap:9px;margin-bottom:16px}.section-heading>p{max-width:none}.project-grid,.lab-grid,.resume-panel{grid-template-columns:1fr}.project-visual{height:150px}.project-body{padding:18px}.timeline li{grid-template-columns:54px 1fr;padding:15px;gap:11px}.release-version{font-size:14px;padding:12px 4px}.timeline h3{font-size:18px}.playbook{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.playbook li{padding:14px}.playbook h3{font-size:17px}.connect{display:grid;padding:24px}.connect .actions{max-width:none}.connect .button{width:auto}footer{flex-direction:column}.section-heading .button{justify-self:start}.resume-panel{gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Keep professional profile links within immediate reach of the primary homepage actions. */
-.hero-socials{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.hero-socials a{display:inline-flex;align-items:center;gap:5px;min-height:34px;color:var(--lilac);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.hero-socials a:hover{color:var(--mint)}.hero-socials a span{font-size:12px}
-
 /* Make the portfolio owner prominent without changing the hero tagline. */
 .hero-name{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.2;letter-spacing:-.04em;color:var(--lilac);margin-bottom:12px;overflow-wrap:anywhere}
 
@@ -18,10 +15,15 @@ main{margin-left:var(--side);max-width:1600px;padding:26px clamp(20px,3.7vw,60px
 .metric-impact{background:linear-gradient(145deg,#332b49,#25243a);border-color:#a17daa;box-shadow:0 8px 26px #14132155}
 .metric.metric-impact strong{color:var(--rose);font-size:clamp(29px,3.3vw,46px);white-space:nowrap}
 .metric-impact span{color:var(--white);font-weight:600}
-.hero-socials a.contact-button{border:1px solid #797c9f;border-radius:10px;padding:6px 12px;background:#191d3299;color:var(--white);min-height:38px;text-decoration:none}
-.hero-socials a.contact-button:hover{background:#333954;color:var(--mint)}
 .project-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .project-heading h3{min-width:0;overflow-wrap:anywhere}
 .project-permalink{display:grid;place-items:center;flex:none;min-width:32px;min-height:32px;border:1px solid transparent;border-radius:8px;color:var(--lilac);font-size:18px;font-weight:650;line-height:1}
 .project-permalink:hover,.project-card:target .project-permalink{border-color:var(--line);background:var(--panel-2);color:var(--mint)}
 .project-card:target{border-color:var(--lilac)}
+
+/* Symmetry Patch: a consistent two-column hero action group at every width. */
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;width:100%;max-width:440px;margin-top:26px}
+.hero-actions .button{width:100%;min-width:0;min-height:48px;line-height:1.25;text-align:center;padding:11px 12px;gap:8px}
+.hero-actions .action-label{min-width:0;overflow-wrap:anywhere}
+.hero-actions .button span[aria-hidden]{flex:none}
+@media(max-width:590px){.hero-actions{margin-top:20px;gap:8px}.hero-actions .button{min-height:48px;padding:10px 7px;gap:5px}}
