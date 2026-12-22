@@ -17,12 +17,15 @@ with sync_playwright() as p:
     assert page.locator('#overview .hero-actions a.contact-button[href="https://www.linkedin.com/in/sheila-aiworkflow/"]').is_visible()
     assert page.locator('#overview .hero-actions a[href="https://github.com/Shernandez520"]').is_visible()
     boxes=page.locator('.hero-actions .button').evaluate_all('(els) => els.map(e => { const r=e.getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}; })')
-    assert len(boxes)==4
-    assert max(b['w'] for b in boxes)-min(b['w'] for b in boxes)<1, f'button widths at {width}'
+    assert len(boxes)==5
+    assert page.locator('#overview .hero-actions a.email-button[href="mailto:hire.sheilahernandez@gmail.com"]').is_visible()
+    assert max(b['w'] for b in boxes[:4])-min(b['w'] for b in boxes[:4])<1, f'button widths at {width}'
     assert max(b['h'] for b in boxes)-min(b['h'] for b in boxes)<1, f'button heights at {width}'
     assert abs(boxes[0]['x']-boxes[2]['x'])<1 and abs(boxes[1]['x']-boxes[3]['x'])<1
     assert abs(boxes[0]['y']-boxes[1]['y'])<1 and abs(boxes[2]['y']-boxes[3]['y'])<1
     assert boxes[2]['y']>boxes[0]['y'] and boxes[1]['x']>boxes[0]['x']
+    assert abs(boxes[4]['x']-boxes[0]['x'])<1 and abs(boxes[4]['x']+boxes[4]['w']-(boxes[1]['x']+boxes[1]['w']))<1
+    assert boxes[4]['y']>boxes[2]['y']
     assert page.locator('body').evaluate('(e) => e.scrollWidth <= window.innerWidth+1'), f'horizontal overflow at {width}'
     assert all(page.locator('img').evaluate_all('(imgs) => imgs.map(i => i.complete && i.naturalWidth > 0)'))
     assert page.locator('.project-card:visible').count()==6
