@@ -22,7 +22,7 @@ Open http://localhost:8000. The site also works by opening index.html from a dow
 
 ## Editorial safeguards
 
-Project descriptions distinguish repository-documented functionality, firsthand workplace outcomes, and estimates. Nearly 800 hours is an estimated annual time-saving potential across three internal tools, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots. Recruiter contact uses LinkedIn and an explicitly approved dedicated recruiting email address. Personal email remains private.
+Project descriptions distinguish repository-documented functionality, firsthand workplace outcomes, and estimates. Nearly 800 hours is an estimated annual time-saving potential across three workflow tools supporting daily work, not demonstrated savings. ArtCheck is an independent project; workplace automation is described separately. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots. Recruiter contact uses LinkedIn and an explicitly approved dedicated recruiting email address in both the hero and Connect section. On mobile, all seven navigation destinations are visible without sideways scrolling. Personal email remains private.
 
 ## Direct project links
 

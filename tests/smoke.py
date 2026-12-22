@@ -6,7 +6,7 @@ site = Path(__file__).resolve().parents[1] / 'index.html'
 with sync_playwright() as p:
   options = {'executable_path': os.environ['CHROMIUM_PATH']} if os.environ.get('CHROMIUM_PATH') else {}
   browser = p.chromium.launch(**options)
-  for width,height in [(1440,1000),(1024,768),(390,844),(320,800)]:
+  for width,height in [(1440,1000),(1024,768),(768,900),(640,844),(390,844),(320,800)]:
     page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda error: errors.append(str(error)))
@@ -18,6 +18,14 @@ with sync_playwright() as p:
     assert page.locator('#overview .hero-actions a[href="https://github.com/Shernandez520"]').is_visible()
     boxes=page.locator('.hero-actions .button').evaluate_all('(els) => els.map(e => { const r=e.getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}; })')
     assert len(boxes)==5
+    assert page.locator('#connect a[href="mailto:hire.sheilahernandez@gmail.com"]').is_visible()
+    assert page.locator('aside nav .nav-link').count()==7
+    if width <= 850:
+      nav=page.locator('aside nav')
+      assert nav.evaluate('(el) => el.scrollWidth <= el.clientWidth + 1'), f'mobile nav overflow at {width}'
+      assert nav.locator('a').evaluate_all('(els) => els.every(e => {const r=e.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight;})'), f'clipped mobile navigation at {width}'
+      assert page.locator('aside nav a[href="#connect"]').is_visible()
+      assert page.locator('aside nav a[href="#resume"]').is_visible()
     assert page.locator('#overview .hero-actions a.email-button[href="mailto:hire.sheilahernandez@gmail.com"]').is_visible()
     assert max(b['w'] for b in boxes[:4])-min(b['w'] for b in boxes[:4])<1, f'button widths at {width}'
     assert max(b['h'] for b in boxes)-min(b['h'] for b in boxes)<1, f'button heights at {width}'
@@ -47,7 +55,7 @@ with sync_playwright() as p:
     page.goto(site.as_uri()+'#artcheck')
     page.wait_for_function('document.querySelector("#artcheck details").open')
     assert page.locator('#artcheck').is_visible()
-    page.wait_for_function('document.querySelector("#artcheck").getBoundingClientRect().top >= (window.innerWidth <= 850 ? 110 : 0) - 1')
+    page.wait_for_function('document.querySelector("#artcheck").getBoundingClientRect().top >= (window.innerWidth <= 850 ? document.querySelector(".sidebar").getBoundingClientRect().bottom : 0) - 1')
     page.locator('[data-filter="automation"]').click()
     page.evaluate('location.hash = "#four51"')
     page.wait_for_function('document.querySelector("#four51 details").open')
@@ -58,9 +66,11 @@ with sync_playwright() as p:
     page.screenshot(path=str(Path(tempfile.gettempdir()) / f'sheilaos-{width}.png'), full_page=False)
     print(f'PASS {width}x{height}: no overflow, images, filters, case studies, anchors, résumé download, no JavaScript errors')
     page.close()
-  page=browser.new_page(java_script_enabled=False)
+  page=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':800})
   page.goto(site.as_uri());assert page.locator('.project-card:visible').count()==6
   assert page.locator('.filters').is_hidden()
+  assert page.locator('aside nav').evaluate('(el) => el.scrollWidth <= el.clientWidth + 1')
+  assert page.locator('aside nav a[href="#connect"]').is_visible()
   page.locator('summary').first.click();assert page.locator('details[open]').count()==1
   page.goto(site.as_uri()+'#finalizer')
   assert page.locator('#finalizer').is_visible()

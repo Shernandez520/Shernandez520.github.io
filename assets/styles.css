@@ -30,3 +30,22 @@ main{margin-left:var(--side);max-width:1600px;padding:26px clamp(20px,3.7vw,60px
 
 /* Give direct email its own centered, full-width row beneath the four hero actions. */
 .hero-actions .email-button{grid-column:1/-1}
+
+/* Attribution Patch: every mobile navigation destination is visible without swiping. */
+.resume-panel .resume-project-heading{margin-top:18px}
+.connect .actions{display:grid;grid-template-columns:minmax(0,1fr);width:220px}
+.connect .button{text-align:center}
+@media(max-width:850px){
+  html{scroll-padding-top:120px}
+  .sidebar nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;overflow:visible;padding-bottom:0}
+  .sidebar .nav-link{justify-content:center;min-width:0;min-height:42px;padding:8px 3px;font-size:13px;text-align:center}
+  .sidebar .nav-link span{display:none}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:165px}
+  .sidebar nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:590px){
+  .connect .actions{width:100%;max-width:none}
+  .connect .button{width:100%}
+}

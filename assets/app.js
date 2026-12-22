@@ -41,7 +41,8 @@ for (const link of links) link.addEventListener('click', () => setCurrent(link.h
 let scheduled = false;
 function updateSection() {
   scheduled = false;
-  const offset = window.innerWidth <= 850 ? 150 : 80;
+  const sidebar = document.querySelector('.sidebar');
+  const offset = window.innerWidth <= 850 && sidebar ? sidebar.getBoundingClientRect().height + 34 : 80;
   let current = sections[0];
   for (const section of sections) if (section.getBoundingClientRect().top <= offset) current = section;
   if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3) current = sections[sections.length - 1];

@@ -33,7 +33,12 @@ assert len(hero_actions)==5
 assert [a.get('href') for a in hero_actions]==['#projects','Sheila_Hernandez_Resume.pdf','https://www.linkedin.com/in/sheila-aiworkflow/','https://github.com/Shernandez520','mailto:hire.sheilahernandez@gmail.com']
 assert all('button' in a.get('class','').split() for a in hero_actions)
 assert ['primary' in a.get('class','').split() for a in hero_actions]==[True,False,False,False,False]
-assert [a.get('href') for a in doc.xpath('//a[starts-with(@href,"mailto:")]')]==['mailto:hire.sheilahernandez@gmail.com']
+assert [a.get('href') for a in doc.xpath('//a[starts-with(@href,"mailto:")]')]==['mailto:hire.sheilahernandez@gmail.com']*2
+assert len(doc.xpath('//section[@id="connect"]//a[@href="mailto:hire.sheilahernandez@gmail.com"]'))==1
+assert 'Independent project' in doc.xpath('//article[@id="artcheck"]')[0].text_content()
+assert len(doc.xpath('//section[@id="resume"]//a[@href="#artcheck"]'))==1
+assert len(doc.xpath('//aside//nav/a'))==7
+assert 'Aurora · v5.4' in doc.xpath('//*[@class="version"]')[0].text_content()
 assert 'email-button' in hero_actions[-1].get('class','').split()
 assert 'Estimated annual time-saving potential' in doc.xpath('//article[contains(@class,"metric-impact")]')[0].text_content()
 assert (root/'Sheila_Hernandez_Resume.pdf').read_bytes().startswith(b'%PDF-')
