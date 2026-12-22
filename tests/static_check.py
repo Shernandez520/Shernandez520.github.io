@@ -21,13 +21,18 @@ assert len(doc.xpath('//details'))==6
 assert 'Associate of Arts' not in (root/'index.html').read_text()
 assert len(doc.xpath('//section[@id="resume"]//a[@href="Sheila_Hernandez_Resume.pdf" and @download]'))==1
 assert len(doc.xpath('//section[@id="overview"]//a[@href="Sheila_Hernandez_Resume.pdf" and @download]'))==1
-assert len(doc.xpath('//section[@id="overview"]//nav[@class="hero-socials"]//a[@href="https://www.linkedin.com/in/sheila-aiworkflow/"]'))==1
-assert len(doc.xpath('//section[@id="overview"]//nav[@class="hero-socials"]//a[@href="https://github.com/Shernandez520"]'))==1
+assert len(doc.xpath('//section[@id="overview"]//nav[@class="hero-actions"]//a[@href="https://www.linkedin.com/in/sheila-aiworkflow/"]'))==1
+assert len(doc.xpath('//section[@id="overview"]//nav[@class="hero-actions"]//a[@href="https://github.com/Shernandez520"]'))==1
 for project_id in ('artcheck','finalizer','image-sorting','color-swap','four51','quest-fresenius'):
   card=doc.xpath(f'//article[@id="{project_id}"]')[0]
   assert card.xpath(f'.//a[@href="#{project_id}" and @class="project-permalink"]')
   assert card.xpath('.//details')
-assert len(doc.xpath('//section[@id="overview"]//a[@class="contact-button" and @href="https://www.linkedin.com/in/sheila-aiworkflow/"]'))==1
+assert len(doc.xpath('//section[@id="overview"]//a[contains(concat(" ",normalize-space(@class)," ")," contact-button ") and @href="https://www.linkedin.com/in/sheila-aiworkflow/"]'))==1
+hero_actions=doc.xpath('//section[@id="overview"]//nav[@class="hero-actions"]/a')
+assert len(hero_actions)==4
+assert [a.get('href') for a in hero_actions]==['#projects','Sheila_Hernandez_Resume.pdf','https://www.linkedin.com/in/sheila-aiworkflow/','https://github.com/Shernandez520']
+assert all('button' in a.get('class','').split() for a in hero_actions)
+assert ['primary' in a.get('class','').split() for a in hero_actions]==[True,False,False,False]
 assert not doc.xpath('//a[starts-with(@href,"mailto:")]')
 assert 'Estimated annual time-saving potential' in doc.xpath('//article[contains(@class,"metric-impact")]')[0].text_content()
 assert (root/'Sheila_Hernandez_Resume.pdf').read_bytes().startswith(b'%PDF-')
