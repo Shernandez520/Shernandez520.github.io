@@ -38,11 +38,14 @@ assert len(doc.xpath('//section[@id="connect"]//a[@href="mailto:hire.sheilaherna
 assert 'Independent project' in doc.xpath('//article[@id="artcheck"]')[0].text_content()
 assert len(doc.xpath('//section[@id="resume"]//a[@href="#artcheck"]'))==1
 assert len(doc.xpath('//aside//nav/a'))==7
-assert 'Aurora · v5.5' in doc.xpath('//*[@class="version"]')[0].text_content()
+assert 'Aurora · v5.6' in doc.xpath('//*[@class="version"]')[0].text_content()
 assert 'email-button' in hero_actions[-1].get('class','').split()
 assert '1→5' in doc.xpath('//article[contains(@class,"metric-impact")]')[0].text_content()
 assert 'built and led the promotional-products production art team' in doc.xpath('//section[@id="releases"]')[0].text_content()
 for retired in ('~800h', '150–200', 'multi-hour weekly', 'up to an hour manually now run in seconds', 'helped grow'):
   assert retired not in (root/'index.html').read_text(), retired
+assert 'approximately 500 labor hours (not measured savings)' in doc.xpath('//article[@id="finalizer"]')[0].text_content()
+assert '500' not in doc.xpath('//article[@id="image-sorting"]')[0].text_content()
+assert 'one to five direct reports' in doc.xpath('//section[@id="releases"]')[0].text_content()
 assert (root/'Sheila_Hernandez_Resume.pdf').read_bytes().startswith(b'%PDF-')
 print('PASS HTML structure, IDs, fragment links, local assets, case studies, image alt and approved PDF download')
