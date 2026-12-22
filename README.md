@@ -22,7 +22,7 @@ Open http://localhost:8000. The site also works by opening index.html from a dow
 
 ## Editorial safeguards
 
-Project descriptions distinguish repository-documented functionality, firsthand workplace outcomes, and estimates. Nearly 800 hours is an estimated annual time-saving potential across three internal tools, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots. Recruiter contact uses LinkedIn rather than a public email address.
+Project descriptions distinguish repository-documented functionality, firsthand workplace outcomes, and estimates. Nearly 800 hours is an estimated annual time-saving potential across three internal tools, not demonstrated savings. Quest interface work was coordination, not technical integration engineering. The résumé summary and approved public PDF omit private contacts and unverified achievements. Conceptual project illustrations are not application screenshots. Recruiter contact uses LinkedIn and an explicitly approved dedicated recruiting email address. Personal email remains private.
 
 ## Direct project links
 
