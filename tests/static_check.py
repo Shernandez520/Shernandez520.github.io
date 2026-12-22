@@ -29,11 +29,12 @@ for project_id in ('artcheck','finalizer','image-sorting','color-swap','four51',
   assert card.xpath('.//details')
 assert len(doc.xpath('//section[@id="overview"]//a[contains(concat(" ",normalize-space(@class)," ")," contact-button ") and @href="https://www.linkedin.com/in/sheila-aiworkflow/"]'))==1
 hero_actions=doc.xpath('//section[@id="overview"]//nav[@class="hero-actions"]/a')
-assert len(hero_actions)==4
-assert [a.get('href') for a in hero_actions]==['#projects','Sheila_Hernandez_Resume.pdf','https://www.linkedin.com/in/sheila-aiworkflow/','https://github.com/Shernandez520']
+assert len(hero_actions)==5
+assert [a.get('href') for a in hero_actions]==['#projects','Sheila_Hernandez_Resume.pdf','https://www.linkedin.com/in/sheila-aiworkflow/','https://github.com/Shernandez520','mailto:hire.sheilahernandez@gmail.com']
 assert all('button' in a.get('class','').split() for a in hero_actions)
-assert ['primary' in a.get('class','').split() for a in hero_actions]==[True,False,False,False]
-assert not doc.xpath('//a[starts-with(@href,"mailto:")]')
+assert ['primary' in a.get('class','').split() for a in hero_actions]==[True,False,False,False,False]
+assert [a.get('href') for a in doc.xpath('//a[starts-with(@href,"mailto:")]')]==['mailto:hire.sheilahernandez@gmail.com']
+assert 'email-button' in hero_actions[-1].get('class','').split()
 assert 'Estimated annual time-saving potential' in doc.xpath('//article[contains(@class,"metric-impact")]')[0].text_content()
 assert (root/'Sheila_Hernandez_Resume.pdf').read_bytes().startswith(b'%PDF-')
 print('PASS HTML structure, IDs, fragment links, local assets, case studies, image alt and approved PDF download')
